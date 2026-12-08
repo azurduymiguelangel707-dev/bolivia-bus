@@ -1,4 +1,5 @@
-﻿from logging.config import fileConfig
+import os
+from logging.config import fileConfig
 from sqlalchemy import pool, create_engine
 from alembic import context
 import sys, os
@@ -17,7 +18,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
-DB_URL = "postgresql://boliviabus:boliviabus123@localhost:5432/boliviabus_db"
+DB_URL = os.getenv("DATABASE_URL", "postgresql://boliviabus:boliviabus123@localhost:5432/boliviabus_db")
 
 def run_migrations_offline():
     context.configure(

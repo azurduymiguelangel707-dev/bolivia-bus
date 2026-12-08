@@ -1,6 +1,5 @@
-﻿import sys, os
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-os.environ["DATABASE_URL"] = "postgresql://boliviabus:boliviabus123@localhost:5432/boliviabus_db"
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
@@ -14,7 +13,7 @@ from app.models.company import Company
 from passlib.context import CryptContext
 import uuid, datetime
 
-engine = create_engine("postgresql://boliviabus:boliviabus123@localhost:5432/boliviabus_db")
+engine = create_engine(os.environ["DATABASE_URL"])
 Session = sessionmaker(bind=engine)
 db = Session()
 pwd = CryptContext(schemes=["bcrypt"])
