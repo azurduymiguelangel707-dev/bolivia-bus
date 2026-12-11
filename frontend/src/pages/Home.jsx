@@ -1,11 +1,11 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Calendar, Search, ArrowLeftRight, Bus, Star, Clock, ChevronRight, Phone, Mail, Shield, CreditCard, Smartphone } from "lucide-react";
 import { DESTINOS, TIPO_COLORS } from "../data/destinos";
 import useSearchStore from "../stores/searchStore";
 
 const DEPTOS = [
-  { name: "La Paz", icon: "🏔️" }, { name: "Santa Cruz", icon: "🌴" }, { name: "Cochabamba", icon: "🌸" },
+  { name: "El Alto", icon: "🚌" }, { name: "La Paz", icon: "🏔️" }, { name: "Santa Cruz", icon: "🌴" }, { name: "Cochabamba", icon: "🌸" },
   { name: "Oruro", icon: "🎭" }, { name: "Potosi", icon: "⛏️" },
   { name: "Sucre", icon: "🏛️" }, { name: "Tarija", icon: "🍇" },
   { name: "Trinidad", icon: "🌿" }, { name: "Cobija", icon: "🦜" },
